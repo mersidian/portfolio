@@ -48,3 +48,19 @@ body{margin:0;font-family:var(--font-sans)}
 body.home{background:var(--sand);overflow-x:hidden}
 .plain-list{display:grid;gap:24px}
 .read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* What I work with: skill bubbles, made by js/bubbles.js from the list beside them */
+#pool:empty{display:none}
+#pool{position:relative;height:340px;margin-top:16px;touch-action:pan-y}
+#pool span{position:absolute;left:0;top:0;display:grid;place-items:center;border-radius:50%;text-align:center;font:500 15px/1.15 var(--font-sans);color:var(--on-deep);cursor:pointer;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.85) 0 5%,rgba(255,255,255,0) 17%),radial-gradient(circle at 50% 45%,rgba(12,74,154,.75) 50%,rgba(76,195,234,.75));box-shadow:0 0 0 1px var(--glass-edge-deep),0 12px 28px rgba(1,8,30,.35);transition:box-shadow .7s,color .5s,opacity .5s}
+#pool span::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;background:radial-gradient(circle at 30% 24%,#fff 0 6%,rgba(255,255,255,0) 20%),radial-gradient(circle at 50% 45%,#0f6fb4 40%,#4cc3ea);transition:opacity .7s}
+#pool span b{position:relative;font-weight:500}
+#pool span.on{color:#fff;box-shadow:0 0 36px rgba(127,233,255,.55)}
+#pool span.on::before{opacity:1}
+#skills>div{position:relative;transition:background .7s}
+#skills>div::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--glow);transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity .6s}
+#skills>.on{background:linear-gradient(90deg,rgba(76,195,234,.2),rgba(76,195,234,0))}
+#skills dt{transition:color .5s}#skills>.on dt{color:var(--glow)}
+#skills>.on::after{opacity:1;transform:none}
+@media(max-width:760px){#pool{height:400px}}
+.bubble i{position:relative;cursor:pointer}
+.drop{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3px;border-radius:50%;background:#7fe9ff;pointer-events:none}
