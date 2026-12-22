@@ -115,7 +115,17 @@
   rows.forEach((row, i) => { row.onpointerenter = () => choose(i, 7000); });
   const ro = new ResizeObserver(fit);
   ro.observe(pool);
-  const io = new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; go(); }, { threshold: .15 });
+  // Off screen, the bubbles gather at the edge they will come back from, then spread out again.
+  const io = new IntersectionObserver(l => {
+    const e = l[l.length - 1];
+    seen = e.intersectionRatio >= .15;
+    if (!e.isIntersecting && W && !calm.matches) {
+      const top = e.boundingClientRect.top < 0;
+      balls.forEach((b, i) => { b.x = W * ((i * .382 + .12) % 1); b.y = top ? 20 + (i % 3) * 30 : H - 20 - (i % 3) * 30; b.vx = 0; b.vy = top ? 60 : -60; });
+      draw();
+    }
+    go();
+  }, { threshold: [0, .15] });
   io.observe(pool);
   calm.addEventListener('change', go);
   fit();

@@ -1,4 +1,4 @@
-// Animation: splits titles into words, and marks each part "seen" when you scroll to it.
+// Animation: splits titles into words, and marks each part "seen" while it is on screen.
 {
   const all = (q, el = document) => [...el.querySelectorAll(q)];
 
@@ -56,9 +56,17 @@
   const ro = new ResizeObserver(() => fizz.style.setProperty('--h', under.offsetHeight + 'px'));
   ro.observe(under);
 
-  const io = new IntersectionObserver(list => list.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+  // A part shows when it comes on screen. Once it is fully off screen it is reset, so it
+  // plays again both ways: "above" means it left at the top and will drift down on return.
+  const parts = all('.display, .title, .rise, .aq-settings, .float').filter(el => !el.parentElement.closest('.aq-settings'));
+  const come = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('seen');
   }), { rootMargin: '0px 0px -8% 0px', threshold: .05 });
-  all('.display, .title, .rise, .aq-settings, .float').filter(el => !el.parentElement.closest('.aq-settings')).forEach(el => io.observe(el));
+  const leave = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) return;
+    e.target.classList.remove('seen');
+    e.target.classList.toggle('above', e.boundingClientRect.top < 0);
+  }));
+  parts.forEach(el => { leave.observe(el); come.observe(el); });
   window.motionReady = true;
 }

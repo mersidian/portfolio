@@ -10,11 +10,19 @@
   .motion .display .bit { transition-delay: calc(150ms + var(--n, 0) * 65ms); }
   .motion .seen .bit { opacity: 1; transform: none; filter: none; }
 
+  /* Scrolling back up: the same parts, drifting down from above and with shorter waits */
+  .motion .above .float:not(.seen), .motion .float.above { transform: translateY(-36px); transition-delay: calc(var(--n, 0) * 35ms); }
+  .motion .above .bit { transform: translateY(-.55em) rotate(-4deg); transition-delay: calc(var(--n, 0) * 50ms); }
+  .motion .above.seen .float, .motion .float.above.seen, .motion .above.seen .bit { transform: none; }
+
   /* How I got here: the line draws itself, then each bubble arrives */
   .motion .rise svg { clip-path: inset(-40px 100% -40px -40px); transition: clip-path 2.4s ease-in-out .2s; }
   .motion .rise.seen svg { clip-path: inset(-40px 0 -40px -40px); }
   .motion .rise .bubble { opacity: 0; transform: translateY(50px) scale(.3); transition: opacity .8s ease-out, transform 1.5s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--n) * 550ms); }
   .motion .rise .seen-text { opacity: 0; transform: translateY(20px); transition: opacity 1s ease-out, transform 1.2s ease-out; transition-delay: calc(250ms + var(--n) * 550ms); }
+  .motion .rise.above .bubble { transform: translateY(-60px) scale(.3); transition-delay: calc(var(--n) * 220ms); }
+  .motion .rise.above .seen-text { transform: translateY(-20px); transition-delay: calc(100ms + var(--n) * 220ms); }
+  .motion .rise.above svg { transition-duration: 1.2s; transition-delay: 0s; }
   .motion .rise.seen .bubble, .motion .rise.seen .seen-text { opacity: 1; transform: none; }
   /* Bubbles float and wobble. A bead of light travels up the line every 7 seconds;
      each bubble swells and sends out a ring as it passes. */
