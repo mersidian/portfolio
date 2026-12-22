@@ -6,6 +6,7 @@ A plain website: no build step. Open `index.html`, or put this folder on any web
 - `js/projects.js`: the projects
 - `cv.html`: the CV, with a button that saves it as a PDF
 - `css/site.css`: colours, type and layout
+- `css/motion.css` and `js/motion.js`: the animation
 
 ## Put it online with GitHub Pages
 

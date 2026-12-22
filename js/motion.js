@@ -1,0 +1,63 @@
+// Animation: splits titles into words, and marks each part "seen" when you scroll to it.
+{
+  const all = (q, el = document) => [...el.querySelectorAll(q)];
+
+  // Titles arrive word by word, and the name letter by letter.
+  function split(el, parts, gap) {
+    const text = el.textContent;
+    const show = document.createElement('span');
+    const read = document.createElement('span');
+    show.setAttribute('aria-hidden', 'true');
+    read.className = 'read';
+    read.textContent = text;
+    let n = 0;
+    parts(text).forEach((word, w) => {
+      if (w) show.append(' ');
+      const box = document.createElement('span');
+      box.style.cssText = 'display:inline-block;white-space:nowrap';
+      (gap ? [word] : [...word]).forEach(bit => {
+        const i = document.createElement('span');
+        i.className = 'bit';
+        i.style.setProperty('--n', n++);
+        i.textContent = bit;
+        box.append(i);
+      });
+      show.append(box);
+    });
+    el.replaceChildren(read, show);
+  }
+  const words = text => text.trim().split(/\s+/);
+  all('.display').forEach(el => split(el, words, false));
+  all('.title').forEach(el => split(el, words, true));
+
+  // Other parts float up, one after another.
+  const float = (list, from = 0) => list.forEach((el, i) => { el.classList.add('float'); el.style.setProperty('--n', from + i); });
+  float(all('.aq-dock'));
+  float(all('.hero .lead'), 7);
+  float(all('.hero .aq-btn').map(b => b.parentElement).slice(0, 1), 10);
+  float([document.getElementById('tank')], 3);
+  float([document.getElementById('shelf')], 2);
+  float(all('.under .lead'), 3);
+  all('.aq-settings').forEach(list => float(all(':scope > div', list), 2));
+  float(all('#contact .aq-btn').map(b => { const s = document.createElement('div'); b.replaceWith(s); s.append(b); return s; }), 5);
+  all('.rise li').forEach((li, i) => { li.style.setProperty('--n', i); li.lastElementChild.classList.add('seen-text'); });
+
+  // A few small bubbles rising through the deep water.
+  const under = document.querySelector('.under'), fizz = document.createElement('div');
+  fizz.className = 'fizz';
+  fizz.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('i'), size = 5 + (i * 7) % 12, time = 22 + (i * 5) % 17;
+    b.style.cssText = `left:${(i * 37 + 4) % 97}%;width:${size}px;height:${size}px;animation-duration:${time}s;animation-delay:${-(i * 11) % time}s`;
+    fizz.append(b);
+  }
+  under.firstElementChild.after(fizz);
+  const ro = new ResizeObserver(() => fizz.style.setProperty('--h', under.offsetHeight + 'px'));
+  ro.observe(under);
+
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .05 });
+  all('.display, .title, .rise, .aq-settings, .float').filter(el => !el.parentElement.closest('.aq-settings')).forEach(el => io.observe(el));
+  window.motionReady = true;
+}

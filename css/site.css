@@ -25,7 +25,10 @@ html{scroll-behavior:smooth}
 .under{position:relative;overflow:hidden;background:linear-gradient(var(--deep),#04245f 45%,var(--abyss))}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4) 88px;align-items:start}
 .pair small{display:block;color:var(--on-deep-soft)}
-.floor{display:block;width:100%;height:300px;margin-top:-40px}
+.floor{display:block;width:100%;height:auto;aspect-ratio:1280/420;min-height:300px;margin-top:-40px}
+/* The footer has no ground of its own: it sits on the sand of the picture above it */
+.on-sand{position:relative;height:0;color:var(--ink)}
+.on-sand .in{position:absolute;left:0;right:0;bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
 /* How I got here: bubbles rising to today */
 .rise{position:relative;margin-top:24px}
 .rise svg{position:absolute;left:38px;top:0;width:100%;height:200px;overflow:visible}
@@ -38,9 +41,10 @@ html{scroll-behavior:smooth}
 .rise p{text-wrap:pretty}
 .step{margin:4px 0 8px;font:500 21px/1.3 var(--font-sans);color:var(--on-deep)}
 @media(max-width:1000px){.display{font-size:72px}.pair{column-gap:48px}}
-@media(max-width:760px){.lead1,.pair{grid-template-columns:minmax(0,1fr)}.lead1{padding-top:32px;padding-bottom:96px}.display{font-size:60px}.title{font-size:38px}.top{justify-content:center!important}.wave{height:70px}.floor{height:200px;margin-top:16px}.rise svg{display:none}.rise ol{grid-template-columns:minmax(0,1fr);gap:32px}.rise li,.rise li:nth-child(n){position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:0}.bubble{margin:0;position:relative}.rise li:not(:last-child)::before{content:"";position:absolute;left:37px;top:38px;bottom:-70px;border-left:2px dotted rgba(169,208,234,.45)}}
+@media(max-width:760px){.lead1,.pair{grid-template-columns:minmax(0,1fr)}.lead1{padding-top:32px;padding-bottom:96px}.display{font-size:60px}.title{font-size:38px}.top{justify-content:center!important}.wave{height:70px}.floor{margin-top:0;min-height:380px}.on-sand .in{bottom:16px}.rise svg{display:none}.rise ol{grid-template-columns:minmax(0,1fr);gap:32px}.rise li,.rise li:nth-child(n){position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:0}.bubble{margin:0;position:relative}.rise li:not(:last-child)::before{content:"";position:absolute;left:37px;top:38px;bottom:-70px;border-left:2px dotted rgba(169,208,234,.45)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 body{margin:0;font-family:var(--font-sans)}
-body.home{background:var(--abyss);overflow-x:hidden}
+body.home{background:var(--sand);overflow-x:hidden}
 .plain-list{display:grid;gap:24px}
+.read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
