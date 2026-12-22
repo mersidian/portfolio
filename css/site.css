@@ -49,6 +49,7 @@ body.home{background:var(--sand);overflow-x:hidden}
 .plain-list{display:grid;gap:24px}
 .read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* What I work with: skill bubbles, made by js/bubbles.js from the list beside them */
+.pair{--pool:ready}
 #pool:empty{display:none}
 #pool{position:relative;height:340px;margin-top:16px;touch-action:pan-y}
 #pool span{position:absolute;left:0;top:0;display:grid;place-items:center;border-radius:50%;text-align:center;font:500 15px/1.15 var(--font-sans);color:var(--on-deep);cursor:pointer;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.85) 0 5%,rgba(255,255,255,0) 17%),radial-gradient(circle at 50% 45%,rgba(12,74,154,.75) 50%,rgba(76,195,234,.75));box-shadow:0 0 0 1px var(--glass-edge-deep),0 12px 28px rgba(1,8,30,.35);transition:box-shadow .7s,color .5s,opacity .5s}

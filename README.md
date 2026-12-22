@@ -8,6 +8,9 @@ A plain website: no build step. Open `index.html`, or put this folder on any web
 - `css/site.css`: colours, type and layout
 - `css/motion.css`, `js/motion.js` and `js/bubbles.js`: the animation. The skill bubbles are made from the list in `index.html`
 
+After you change a file in `css` or `js`, run `python3 version.py`. It gives the
+files a new address, so visitors never get an old copy with a new page.
+
 ## Put it online with GitHub Pages
 
 1. Open Settings, then Pages.

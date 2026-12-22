@@ -46,9 +46,10 @@
   const under = document.querySelector('.under'), fizz = document.createElement('div');
   fizz.className = 'fizz';
   fizz.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 16; i++) {
-    const b = document.createElement('i'), size = 5 + (i * 7) % 12, time = 22 + (i * 5) % 17;
-    b.style.cssText = `left:${(i * 37 + 4) % 97}%;width:${size}px;height:${size}px;animation-duration:${time}s;animation-delay:${-(i * 11) % time}s`;
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement('i'), size = 5 + (i * 7) % 11, time = 22 + (i * 5) % 17;
+    const side = .4 + (i * 5) % 7 * .32; // percent from the edge, so they never pass behind text
+    b.style.cssText = `${i % 2 ? 'left' : 'right'}:${side}%;width:${size}px;height:${size}px;animation-duration:${time}s;animation-delay:${-(i * 11) % time}s`;
     fizz.append(b);
   }
   under.firstElementChild.after(fizz);

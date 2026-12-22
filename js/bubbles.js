@@ -25,7 +25,10 @@
   });
 
   // One bubble for each skill named in the list.
-  const pool = document.getElementById('pool'), rows = [...document.querySelectorAll('#skills > div')], balls = [];
+  const pool = document.getElementById('pool'), balls = [];
+  // Without its styles the pool would be a run of words, so then it stays empty.
+  const styled = getComputedStyle(pool.parentElement).getPropertyValue('--pool').trim() === 'ready';
+  const rows = styled ? [...document.querySelectorAll('#skills > div')] : [];
   rows.forEach((row, r) => row.querySelector('dd').firstChild.textContent.split(',').forEach(word => {
     const el = document.createElement('span'), b = document.createElement('b');
     b.textContent = word.trim().replace(/^./, c => c.toUpperCase());
@@ -87,7 +90,7 @@
   function loop(n) {
     raf = 0;
     if (!seen || calm.matches) return;
-    if (n > turn) choose((now + 1) % rows.length);
+    if (rows.length && n > turn) choose((now + 1) % rows.length);
     step(Math.min((n - last) / 1000, .04));
     last = n;
     draw();

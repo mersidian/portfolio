@@ -22,6 +22,8 @@
   li:nth-child(even) .bubble i { animation-duration: 5.5s, 4.1s; animation-delay: -3s, -1s; }
   .rise.seen .bubble i { animation: bob 4.5s ease-in-out infinite alternate, wobble 3.4s ease-in-out infinite alternate, gulp 7s ease-out calc(3s + var(--n) * 1.75s) infinite; }
   .rise.seen .now .bubble i { animation: bob 4.5s ease-in-out infinite alternate, wobble 3.4s ease-in-out infinite alternate, gulp 7s ease-out calc(3s + var(--n) * 1.75s) infinite, breathe 3.5s ease-in-out infinite alternate; }
+  .now .bubble { --big: 1.1; }
+  .rise li > div { position: relative; z-index: 1; }
   .bubble i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #7fe9ff; opacity: 0; }
   .rise.seen .bubble i::before { animation: ring 7s ease-out calc(3s + var(--n) * 1.75s) infinite; }
   .bubble i::after { content: ""; position: absolute; left: 50%; top: -6px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(169, 208, 234, .8); opacity: 0; animation: puff 3.8s ease-out calc(var(--n) * -.9s) infinite; }
@@ -54,7 +56,7 @@
   .aq-btn:hover { transform: translateY(-3px); }
 }
 @media screen and (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .bead { display: none; }
+  .bead, .fizz { display: none; }
   .rise li:not(:last-child)::after { content: ""; position: absolute; left: 38px; top: 38px; opacity: 0; }
   .rise.seen li:not(:last-child)::after { animation: fall 7s linear calc(3s + var(--n) * 1.75s) infinite; }
 }
@@ -63,7 +65,7 @@
 @keyframes surface { from { opacity: 0; transform: translateY(16px); } }
 @keyframes bob { from { translate: 0 -8px; } to { translate: 0 9px; } }
 @keyframes wobble { from { transform: scale(1.05, .95) rotate(-4deg); } to { transform: scale(.95, 1.05) rotate(4deg); } }
-@keyframes gulp { 0% { scale: 1; } 5% { scale: 1.32; } 11% { scale: .92; } 17% { scale: 1.06; } 23%, 100% { scale: 1; } }
+@keyframes gulp { 0% { scale: 1; } 5% { scale: var(--big, 1.32); } 11% { scale: .92; } 17% { scale: 1.06; } 23%, 100% { scale: 1; } }
 @keyframes ring { 0% { opacity: .9; transform: scale(1); } 22%, 100% { opacity: 0; transform: scale(2.3); } }
 @keyframes puff { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.4); } 25% { opacity: .9; } 100% { opacity: 0; transform: translate(40%, -46px) scale(1.2); } }
 @keyframes bead { 0% { opacity: 1; transform: translate(0, 0); } 72% { opacity: 1; } 75%, 100% { opacity: 0; transform: translate(100%, -120px); } }
@@ -74,4 +76,4 @@
 @keyframes tide { from { transform: translateX(-2%) scaleX(1.06); } to { transform: translateX(2%) scaleX(1.06); } }
 @keyframes rays { from { transform: translateX(-2.5%) scaleX(1.08); opacity: .75; } to { transform: translateX(2.5%) scaleX(1.08); opacity: 1; } }
 @keyframes sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
-@keyframes fizz { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .7; } 50% { transform: translate(18px, calc(var(--h) * -.5)); } 90% { opacity: .5; } 100% { opacity: 0; transform: translate(-6px, calc(var(--h) * -1)); } }
+@keyframes fizz { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .7; } 50% { transform: translate(5px, calc(var(--h) * -.5)); } 90% { opacity: .5; } 100% { opacity: 0; transform: translate(-4px, calc(var(--h) * -1)); } }
