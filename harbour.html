@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour, an ERP stock module</title>
+<meta name="description" content="A stock module for a small factory. When a part runs low, the order to buy more is already filled in. Try a small version.">
+<!-- head -->
+<!-- Remove the next line when the sample details are replaced with your own. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4fdff">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Hind-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=a4750bd6">
+<link rel="stylesheet" href="css/aquarium.css?v=6129af91">
+<link rel="stylesheet" href="css/motion.css?v=d5a1c96d">
+<!-- Text waits to animate only if the script below arrives; if it does not, everything shows. -->
+<script>document.documentElement.classList.add('motion');setTimeout(function(){if(!window.motionReady)document.documentElement.classList.remove('motion')},4000)</script>
+<!-- /head -->
+<link rel="stylesheet" href="css/pages.css?v=d081015a">
+</head>
+<body class="page" data-nav="work.html">
+<div class="site">
+<!-- nav -->
+<header class="in top aq-surface">
+<a class="skip control" href="#main">Skip to the page</a>
+<a class="who control" href="index.html">Noa Lindqvist</a>
+<nav class="aq-dock" aria-label="Pages"><a class="control" href="work.html" aria-current="true">Work</a><a class="control" href="about.html">About</a><a class="control" href="cv.html">CV</a><a class="control" href="contact.html">Contact</a></nav>
+</header>
+<!-- /nav -->
+<main id="main">
+<div class="hero short aq-surface">
+<div class="in words">
+<h1 class="display">Harbour</h1>
+<p class="lead" data-rise="4">A stock module for a small factory. When a part runs low, the order to buy more is already filled in.</p>
+</div>
+<div class="afloat" data-shapes="ring" data-rise="2" role="img" aria-label="A blue and white life ring floating on the water"><img src="images/ring.webp" width="840" height="840" alt=""></div>
+<!-- wave -->
+<svg class="wave" viewBox="0 0 1280 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#1f93d0" fill-opacity=".55" d="M0 52C200 8 380 20 640 54S1090 92 1280 40V120H0Z"></path><path fill="#0b62b0" fill-opacity=".7" d="M0 78C240 40 420 58 660 82S1100 98 1280 62V120H0Z"></path><path fill="#063a86" d="M0 96C260 78 440 84 680 104S1100 114 1280 90V120H0Z"></path><path fill="none" stroke="#c4effb" stroke-opacity=".55" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M0 52C200 8 380 20 640 54S1090 92 1280 40"></path></svg>
+<!-- /wave -->
+</div>
+<div class="under aq-deep">
+<!-- rays -->
+<svg viewBox="0 0 1280 900" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 900px"><defs><linearGradient id="ry" x2="0" y2="1"><stop stop-color="#4cc3ea" stop-opacity="0"></stop><stop offset=".12" stop-color="#4cc3ea" stop-opacity=".2"></stop><stop offset="1" stop-color="#4cc3ea" stop-opacity="0"></stop></linearGradient><filter id="bl" x="-20%" width="140%"><feGaussianBlur stdDeviation="22 4"></feGaussianBlur></filter></defs><path filter="url(#bl)" fill="url(#ry)" d="M160 0H330L120 900H-180ZM520 0H590L500 900H330ZM760 0H980L1080 900H760ZM1120 0H1180L1420 900H1240Z"></path></svg>
+<!-- /rays -->
+<section class="in dive">
+<h2 class="title">Build a few pumps</h2>
+<p class="lead">Each pump takes parts off the shelf. Keep building until something drops below its line, and watch the order write itself.</p>
+<div class="try">
+<div>
+<!-- One <li> for each part. have: on the shelf now. use: needed for one pump. low: order below this. order: how many to buy. max: a full shelf. -->
+<ul class="bins" id="bins">
+<li data-rise="2" data-part="Bolts" data-from="Baltic Bolt" data-have="60" data-use="8" data-low="40" data-order="80" data-max="120"><b class="control">Bolts</b><output class="object">60</output><small class="label">Order below 40</small></li>
+<li data-rise="3" data-part="Seals" data-from="Tätning &amp; Co" data-have="22" data-use="2" data-low="12" data-order="20" data-max="32"><b class="control">Seals</b><output class="object">22</output><small class="label">Order below 12</small></li>
+<li data-rise="4" data-part="Motors" data-from="Kraft Motors" data-have="9" data-use="1" data-low="5" data-order="8" data-max="14"><b class="control">Motors</b><output class="object">9</output><small class="label">Order below 5</small></li>
+<li data-rise="5" data-part="Housings" data-from="Ström Casting" data-have="13" data-use="1" data-low="4" data-order="12" data-max="20"><b class="control">Housings</b><output class="object">13</output><small class="label">Order below 4</small></li>
+</ul>
+<div class="acts" id="controls" hidden>
+<button class="aq-btn control" type="button" id="build">Build a pump</button>
+<span class="label tally" id="built">No pumps yet</span>
+<button class="quiet" type="button" id="again" hidden>Start again</button>
+</div>
+</div>
+<div data-rise="6">
+<div class="aq-glass order">
+<h3 class="object">Purchase order</h3>
+<p class="body" id="order-says" aria-live="polite">Nothing to order. Every part is above its line.</p>
+<dl class="aq-settings body" id="order-lines">
+<div><dt>Part</dt><dd></dd></div>
+<div><dt>Supplier</dt><dd></dd></div>
+<div><dt>Amount</dt><dd></dd></div>
+<div><dt>Arrives</dt><dd></dd></div>
+</dl>
+<button class="quiet" type="button" id="approve" disabled>Approve the order</button>
+</div>
+</div>
+</div>
+</section>
+<section class="in dive story">
+<div>
+<h2 class="title">How it was made</h2>
+<dl class="aq-settings body">
+<div><dt>Year</dt><dd>2026</dd></div>
+<div><dt>Made at</dt><dd>Northpier, in a team of five</dd></div>
+<div><dt>My part</dt><dd>The stock check, the order draft and their screens</dd></div>
+<div><dt>Built with</dt><dd>TypeScript, React, Node, Postgres</dd></div>
+</dl>
+</div>
+<div class="tale">
+<div data-rise="1"><h3 class="step">The problem</h3><p class="body">The factory counted parts on Fridays. If the bolts ran out on a Tuesday, the line stood still until someone noticed and wrote an order by hand.</p></div>
+<div data-rise="1"><h3 class="step">What I did</h3><p class="body">I gave every part a lowest level, and added a check that runs each time stock goes out. When a part drops below its level, the module drafts an order with the usual supplier and amount. A person still reads it and approves it.</p></div>
+<div data-rise="1"><h3 class="step">What I learned</h3><p class="body">The code was the short part. Agreeing on the right level for each part took three visits to the stock room, and those visits are what made it work.</p></div>
+</div>
+</section>
+<section class="bed">
+<div class="in">
+<h2 class="title">Next up, Koi</h2>
+<p class="lead">A savings tracker where every goal is a fish.</p>
+<div class="acts" data-rise="5"><a class="aq-btn control" href="koi.html">Open Koi</a><a class="quiet" href="work.html">See all work</a></div>
+</div>
+<!-- sea -->
+<svg class="floor" viewBox="0 0 1280 470" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><defs><linearGradient id="sd" x2="0" y2="1"><stop stop-color="#8fb4bd"></stop><stop offset=".45" stop-color="#dccfa9"></stop><stop offset="1" stop-color="#f0dcae"></stop></linearGradient><linearGradient id="kp" x2="0" y2="1"><stop stop-color="#8fd63f"></stop><stop offset="1" stop-color="#1c6b4a"></stop></linearGradient><radialGradient id="st" cx=".35" cy=".25"><stop stop-color="#e9f7fc"></stop><stop offset="1" stop-color="#3f7ea6"></stop></radialGradient></defs><path fill="#0c4a7c" d="M0 214C220 150 420 230 640 206S1060 150 1280 196V470H0Z"></path><g fill="url(#kp)"><path d="M143 262C129 202.5 155 143 136 92C175 151.5 145 202.5 158 262Z"></path><path d="M171 262C187 185 153 108 194 42C173 119 203 185 186 262Z"></path><path d="M199 262C185 213 211 164 192 122C231 171 201 213 214 262Z"></path><path d="M229 262C245 195.5 211 129 252 72C231 138.5 261 195.5 244 262Z"></path><path d="M1033 262C1019 209.5 1045 157 1026 112C1065 164.5 1035 209.5 1048 262Z"></path><path d="M1063 262C1079 186.8 1045 111.5 1086 47C1065 122.2 1095 186.8 1078 262Z"></path><path d="M1091 262C1077 178 1103 94 1084 22C1123 106 1093 178 1106 262Z"></path><path d="M1123 262C1139 202.5 1105 143 1146 92C1125 151.5 1155 202.5 1138 262Z"></path><path d="M1149 262C1135 220 1161 178 1142 142C1181 184 1151 220 1164 262Z"></path></g><path fill="url(#sd)" d="M0 262C240 206 420 262 660 250S1080 206 1280 244V470H0Z"></path><ellipse cx="372" cy="240" rx="46" ry="26" fill="url(#st)"></ellipse><ellipse cx="428" cy="250" rx="24" ry="14" fill="url(#st)"></ellipse><ellipse cx="914" cy="238" rx="32" ry="19" fill="url(#st)"></ellipse><ellipse cx="744" cy="322" rx="40" ry="7" fill="#9c8452" fill-opacity=".35"></ellipse><path fill="#ff6a2b" stroke="#ff6a2b" stroke-width="13" stroke-linejoin="round" d="M743.9 288.0L746.9 302.8L767.6 304.5L749.0 311.2L753.1 325.8L738.6 315.1L720.5 322.5L730.2 309.3L714.8 299.2L735.3 301.6Z"></path><path fill="#ff9a62" stroke="#ff9a62" stroke-width="4" stroke-linejoin="round" d="M739.8 289.7L740.5 301.4L756.7 301.5L741.5 305.6L746.4 316.7L736.3 307.6L723.1 314.4L732.1 304.6L719.0 297.7L734.7 300.8Z"></path><ellipse cx="548" cy="329" rx="34" ry="6" fill="#9c8452" fill-opacity=".35"></ellipse><path fill="#fff4e2" d="M520 326C514 302 530 288 547 288S580 302 574 326C566 331 528 331 520 326Z"></path><path fill="none" stroke="#e0874f" stroke-opacity=".7" stroke-width="2.500" stroke-linecap="round" d="M547 326V293M538 326C534 312 535 302 538 294M556 326C560 312 559 302 556 294M529 325C523 314 525 306 530 299M565 325C571 314 569 306 564 299"></path><ellipse cx="86" cy="300" rx="15" ry="9" fill="url(#st)"></ellipse><ellipse cx="112" cy="307" rx="9" ry="5" fill="url(#st)"></ellipse><ellipse cx="1010" cy="304" rx="13" ry="8" fill="url(#st)"></ellipse><ellipse cx="1032" cy="310" rx="7" ry="4" fill="url(#st)"></ellipse><ellipse cx="1196" cy="302" rx="18" ry="10" fill="url(#st)"></ellipse><ellipse cx="262" cy="322" rx="8" ry="5" fill="url(#st)"></ellipse><ellipse cx="868" cy="312" rx="9" ry="5" fill="url(#st)"></ellipse></svg>
+<!-- /sea -->
+</section>
+</div>
+</main>
+<!-- footer -->
+<footer class="on-sand"><div class="in label">
+<nav aria-label="All pages"><a href="index.html">Start</a><a href="work.html" aria-current="true">Work</a><a href="about.html">About</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+<p>Noa Lindqvist, 2026</p>
+<p>Sample name, jobs, projects and email</p>
+</div></footer>
+<!-- /footer -->
+</div>
+<!-- scripts -->
+<script src="js/motion.js?v=4431cb0c"></script>
+<script src="js/three.min.js?v=f34446bf"></script>
+<script src="js/aquarium.js?v=4182dd13"></script>
+<script src="js/page.js?v=abd952c4"></script>
+<!-- /scripts -->
+<script src="js/harbour.js?v=a316a4a6"></script>
+</body>
+</html>

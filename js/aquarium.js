@@ -107,7 +107,21 @@ var SHAPES={
     for(i=0;i<7;i++){var c=[],b=i/7*6.283;for(var k=0;k<8;k++)c.push(new T.Vector3(Math.cos(b)*(.36-.02*k)+Math.sin(k*1.3+i)*.05,.08-k*.12,Math.sin(b)*(.36-.02*k)+Math.cos(k*1.3+i)*.05));g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(c),28,.035,8),gloss('#8fdcf7')))}g.position.y=.1;var o=new T.Group();o.add(g);return o},
   ring:function(){var g=new T.Group();for(var i=0;i<8;i++)g.add(new T.Mesh(new T.TorusGeometry(.56,.21,28,20,Math.PI/4).rotateZ(i*Math.PI/4),gloss(i%2?'#ffffff':'#0b78bd')));return g},
   shell:function(){var n=260,m=24,p=[],c=[],ix=[],A=new T.Color('#fff4e2'),B=new T.Color('#e0874f');for(var i=0;i<=n;i++){var u=i/n,a=u*Math.PI*5.1,k=.62*Math.exp((u-1)*2.9),R=k*.72,r=k*.52;for(var j=0;j<=m;j++){var b=j/m*6.283,q=R+r*Math.cos(b);p.push(Math.cos(a)*q,Math.sin(a)*q,r*.85*Math.sin(b));var w=Math.max(0,Math.sin(a*7+Math.abs(Math.sin(b))*.8))*(u>.88?Math.max(0,1-(u-.88)*20):1);var C=A.clone().lerp(B,Math.min(1,w*1.6)*.9);c.push(C.r,C.g,C.b);if(i<n&&j<m){var o=i*(m+1)+j;ix.push(o,o+m+1,o+1,o+1,o+m+1,o+m+2)}}}
-    var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();var h=new T.Mesh(g,gloss('#ffffff',{vertexColors:true,side:T.DoubleSide}));h.rotation.z=.5;var z=new T.Group();z.add(h);return z}
+    var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();var h=new T.Mesh(g,gloss('#ffffff',{vertexColors:true,side:T.DoubleSide}));h.rotation.z=.5;var z=new T.Group();z.add(h);return z},
+  // Added for this site: the leaf seen close up, a folded paper boat, and a bottle with a note in it.
+  frond:function(){var n=110,m=36,p=[],c=[],ix=[],A=new T.Color('#4fa524'),B=new T.Color('#b9ea74'),C=new T.Color();
+    [1,-1].forEach(function(side){var o=p.length/3;for(var i=0;i<=n;i++){var u=i/n,w=.6*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(u,.74))),.82),y=-.74+u*1.62;for(var j=0;j<=m;j++){var v=j/m*2-1,x=v*w,rib=Math.exp(-Math.pow(x/.03,2)),d=((u*8.5-Math.abs(x)*4.4)%1+1)%1,vein=Math.exp(-Math.pow((d-.5)/.085,2))*(1-Math.pow(v,6))*(u<.95?1:0);
+      p.push(x,y,Math.abs(x)*.34-y*y*.2+side*(.085*Math.sqrt(Math.max(0,1-v*v))*Math.min(1,w*4)+(side>0?rib*.022+vein*.007:0)));C.copy(A).lerp(B,Math.min(1,rib*.9+vein*.42+(1-Math.abs(v))*.1));c.push(C.r,C.g,C.b);
+      if(i<n&&j<m){var k=o+i*(m+1)+j;if(side>0)ix.push(k,k+1,k+m+1,k+1,k+m+2,k+m+1);else ix.push(k,k+m+1,k+1,k+1,k+m+1,k+m+2)}}}});
+    var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();
+    var z=new T.Group(),stem=new T.Mesh(new T.CylinderGeometry(.026,.04,.34,14),gloss('#7cc544'));stem.position.set(0,-.87,-.13);stem.rotation.x=-.2;z.add(new T.Mesh(g,gloss('#ffffff',{vertexColors:true,side:T.DoubleSide,roughness:.34})),stem);return z},
+  boat:function(){var P={b:[-1.3,.42,0],s:[1.3,.42,0],k:[-.62,-.38,0],l:[.62,-.38,0],f:[0,.1,.46],r:[0,.1,-.46],t:[0,1.02,0],c:[-.6,.04,.1],d:[.6,.04,.1],m:[-.6,.04,-.1],n:[.6,.04,-.1]},p=[];
+    ['bkf','fkl','fls','brk','rlk','rsl','cdt','nmt'].join('').split('').forEach(function(q){p.push.apply(p,P[q])});
+    var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();return new T.Mesh(g,gloss('#ffffff',{side:T.DoubleSide,roughness:.75,clearcoat:0}))},
+  bottle:function(){var g=new T.Group(),p=new T.SplineCurve([[.02,-1],[.3,-1],[.41,-.93],[.43,-.8],[.43,.1],[.41,.28],[.31,.46],[.18,.6],[.145,.74],[.145,.94],[.19,.97],[.19,1.06],[.15,1.09]].map(function(v){return new T.Vector2(v[0],v[1])})).getPoints(70),l=new T.LatheGeometry(p,56);
+    [[{back:1,size:1.7,sheen:0,tint:'#1787c2'},1],[{size:1.7,tint:'#1787c2',alpha:1.25},3]].forEach(function(o){var m=new T.Mesh(l,glass(o[0]));m.renderOrder=o[1];g.add(m)});
+    var note=new T.Group(),paper=new T.Mesh(new T.CylinderGeometry(.2,.2,1.05,36),gloss('#fff6e3',{roughness:.8,clearcoat:0})),band=new T.Mesh(new T.TorusGeometry(.203,.028,12,40).rotateX(Math.PI/2),gloss('#0b78bd'));note.add(paper,band);note.position.set(.08,-.36,0);note.rotation.z=.1;g.add(note);
+    var cork=new T.Mesh(new T.CylinderGeometry(.14,.12,.34,28),gloss('#cda26a',{roughness:.85,clearcoat:0}));cork.position.y=1.1;g.add(cork);g.position.y=-.05;var o=new T.Group();o.add(g);return o}
 };
 function mountShelf(box,opt){
   var items=opt.items,sel=opt.selected||0;box.classList.add('aq-shelf');box.textContent='';
@@ -126,5 +140,34 @@ function mountShelf(box,opt){
   }else pick(sel);
   return {select:pick};
 }
-window.Aquarium={mountTank:mountTank,mountShelf:mountShelf};
+
+// Added for this site: things that float in the water at the top of a page.
+// shapes: one or more names from SHAPES. align: one element for each shape, to stand above.
+// lift: how much higher each one sits, as a part of the height.
+var POSE={ring:[-.92,.25,.12,1],fish:[.06,2.7,.08,1],frond:[-.62,.3,.62,1],boat:[.17,-.5,0,.74],bottle:[.25,.35,-.95,.86],jelly:[.12,.2,.06,.95]};
+function mountFloat(box,opt){
+  var st=stage(box,24);if(!st)return;box.classList.add('live');st.cam.position.z=20;
+  var n=opt.shapes.length,aim=[0,0],now=[0,0],obs=opt.shapes.map(function(k){var g=new T.Group(),o=SHAPES[k]();g.add(o);g.o=o;g.p=POSE[k]||[0,0,0,1];st.scene.add(g);return g});
+  st.size=function(w,h){var k=2*20*Math.tan(Math.PI*12/180)/h,left=box.getBoundingClientRect().left,at=[].map.call(opt.align||[],function(e){return e.getBoundingClientRect().left-left}),d=Math.min(w/n,h);
+    if(at.length!==n||at[0]===at[1])at=null; // the columns are stacked, so spread the shapes evenly
+    obs.forEach(function(g,i){g.s=d*(n>1?.46:.4)*g.p[3]*k;g.position.x=((at?at[i]+d*.38:w*(i+.5)/n)-w/2)*k;g.up=h*k*.012;g.y0=((opt.lift||[])[i]||0)*h*k})};
+  st.tick=function(t){now[0]+=(aim[0]-now[0])*.05;now[1]+=(aim[1]-now[1])*.05;obs.forEach(function(g,i){var a=t*.9+i*1.9,p=g.p;g.scale.setScalar(g.s);g.position.y=g.y0+Math.sin(a)*g.up;
+    g.rotation.set(p[0]+Math.sin(a*.8+1)*.09+now[1]*.3,p[1]+Math.sin(a*.5)*.2+now[0]*.5,p[2]+Math.sin(a*.9+.6)*.09);if(g.o.swim)g.o.swim(t)})};
+  window.addEventListener('pointermove',function(e){aim=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]},{passive:true});
+  st.start();return {draw:st.draw};
+}
+// Added for this site: one lane for each savings goal, with one fish in each. A size is 0 to 1.
+function mountPond(box,opt){
+  var st=stage(box,24);if(!st)return;box.classList.add('live');st.cam.position.z=20;
+  var W=1,H=1,food=[],crumb=new T.SphereGeometry(.09,12,10),bread=gloss('#f0dcae',{roughness:.6}),lanes=opt.sizes.map(function(v){var f=fish(tok('coral','#ff6a2b'));f.now=f.to=v;f.hop=0;st.scene.add(f);return f});
+  st.size=function(w,h){H=2*20*Math.tan(Math.PI*12/180);W=H*w/h};
+  st.tick=function(t){var L=H/lanes.length,big=Math.min(L*.98,W*.4);
+    lanes.forEach(function(f,i){f.now+=(f.to-f.now)*(mq.matches?1:.045);f.hop*=.94;var way=i%2?1:-1,a=way*t*(.55-.2*f.now)+i*2.2,s=big*(.3+.7*f.now),R=W/2-s*.86,dx=-Math.sin(a)*R*way,dz=Math.cos(a)*way;
+      f.scale.setScalar(s*(1+f.hop*.16));f.position.set(Math.cos(a)*R,H/2-L*(i+.5)+Math.sin(t*1.1+i*2)*L*.04+f.hop*L*.07,Math.sin(a));f.rotation.set(0,Math.atan2(-dz,dx),0);f.swim(t*(1.3-.4*f.now)+i*2)});
+    food=food.filter(function(c){c.t+=.02;var f=lanes[c.i];if(c.t>=1){st.scene.remove(c.m);f.hop=1;return false}c.m.visible=c.t>0;c.m.position.lerpVectors(c.from,f.position,Math.max(0,c.t*c.t));c.m.scale.setScalar(L*.32*(1-c.t*.4));return true})};
+  st.start();
+  return {feed:function(i,size,none){var f=lanes[i],L=H/lanes.length;f.to=size;if(mq.matches){st.draw();return}if(none)return;
+    for(var k=0;k<5;k++){var m=new T.Mesh(crumb,bread);m.visible=false;st.scene.add(m);food.push({m:m,i:i,t:-k*.13,from:new T.Vector3(f.position.x+(k-2)*L*.16,f.position.y+L*.75,.4)})}},draw:st.draw};
+}
+window.Aquarium={mountTank:mountTank,mountShelf:mountShelf,mountFloat:mountFloat,mountPond:mountPond};
 })();

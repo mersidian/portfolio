@@ -1,0 +1,151 @@
+/* The inner pages: Work, each project, About, Contact and the "not found" page. */
+
+/* The top of a page: a title, and one thing floating at the waterline */
+.short{min-height:600px;background:radial-gradient(44% 62% at 74% 56%,#fff,rgba(255,255,255,0)),linear-gradient(var(--foam),var(--shallows) 62%,var(--lagoon))}
+.words{position:relative;z-index:3;padding-block:clamp(48px,6vw,84px) 210px}
+.words .display{margin-left:-.04em}
+.words .lead{margin-top:24px;max-width:25em}
+.words .acts{margin-top:32px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.short .wave{z-index:2;height:clamp(104px,13.3vw,170px)}
+.afloat{position:absolute;z-index:1;right:max(0px,calc(50% - 640px));bottom:0;translate:0 24%;width:min(50%,580px);aspect-ratio:1}
+/* How deep each one lies, as a part of its own size */
+.afloat[data-shapes=fish]{translate:0 33%}
+.afloat[data-shapes=boat]{translate:0 29%}
+/* A white boat needs a bluer sky behind it */
+.sail{background:linear-gradient(var(--foam),#aee4f6 46%,var(--lagoon))}
+.afloat canvas,.afloat img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.afloat.live img{visibility:hidden}
+
+/* Sections under water */
+.dive{position:relative;padding-block:72px 112px}
+.dive+.dive{padding-top:0}
+.dive>.lead{margin-top:16px;max-width:34em;color:var(--on-deep-soft)}
+.bed{position:relative;padding-top:24px;text-align:center}
+.bed .lead{margin:16px auto 32px;max-width:32em;color:var(--on-deep-soft)}
+.bed .acts{justify-content:center}
+.try{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px 64px;align-items:start;margin-top:40px}
+
+/* The story of a project: facts on the left, three short texts on the right */
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px 88px;align-items:start}
+.story .aq-settings{margin-top:16px}
+.tale{display:grid;gap:32px}
+.tale h3,.ways h3{margin:0 0 4px}
+.tale p,.ways p{max-width:60ch;text-wrap:pretty}
+
+/* Harbour: parts as stacked boxes, with a line that says when to order */
+.bins{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.bin{position:relative;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:4px;height:264px;padding:10px;border-radius:14px;background:linear-gradient(90deg,rgba(190,240,255,.2),rgba(190,240,255,.05) 20%,rgba(190,240,255,.05) 80%,rgba(190,240,255,.16));box-shadow:inset 0 0 0 1px var(--glass-edge-deep),inset 0 1px 0 rgba(190,240,255,.5),0 16px 32px rgba(1,8,30,.35);transition:box-shadow .7s}
+.bin i{border-radius:4px;background:linear-gradient(#8fd8f5,#3fa6db 30%,#1f7dba 70%,#0f629f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(2,28,66,.35);transition:opacity .5s,transform .8s cubic-bezier(.3,.8,.3,1);transition-delay:calc(var(--i)*22ms)}
+.bin i.gone{opacity:0;transform:translateY(-26px) scale(.7)}
+.bin u{position:absolute;left:0;right:0;bottom:calc(10px + (100% - 20px)*var(--low));border-top:2px dotted rgba(236,249,255,.8);transition:border-color .7s,filter .7s}
+.bins b{display:block;margin-top:14px}
+.bins output{display:block;color:var(--on-deep);transition:color .7s}
+.bins small{color:var(--on-deep-soft)}
+.bins .low .bin{box-shadow:inset 0 0 0 2px var(--glow),0 0 36px rgba(127,233,255,.35)}
+.bins .low u{border-color:var(--glow)}
+.bins .low output{color:var(--glow)}
+.order .aq-settings{margin:12px 0 12px}
+.order .aq-settings div{padding-block:12px 9px}
+.order h3{margin:0 0 8px}
+.order dd{min-height:1.6em}
+.order>p{min-height:3.2em}
+.aq-btn[disabled]{filter:grayscale(.7) brightness(.75);cursor:default;transform:none}
+.tally{color:var(--on-deep-soft)}
+
+/* Koi: each goal is a row, and its fish swims in the lane beside it */
+.tide{--fish:56%;position:relative;margin-top:32px}
+.pond{position:absolute;left:0;top:0;bottom:0;width:var(--fish)}
+.pond canvas{position:absolute;inset:0;width:100%;height:100%}
+.goals{list-style:none;margin:0;padding:0;border-top:1px solid var(--glass-edge-deep)}
+.goals li{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:172px;padding-left:calc(var(--fish) + 40px);border-bottom:1px solid var(--glass-edge-deep)}
+.goals li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:var(--lagoon);transform:scaleX(var(--part,0));transform-origin:left;transition:transform 1.2s cubic-bezier(.3,.8,.3,1),background .7s}
+.goals li.fed::after{background:var(--glow)}
+.goals .label{color:var(--on-deep-soft)}
+.goals output{color:var(--on-deep)}
+
+/* Kelp: three plants in glass, and the water in the glass is how long they can wait */
+.kelp{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.morning{margin-bottom:28px}
+.morning h3{margin:4px 0 8px}
+.morning .label{color:var(--on-deep-soft)}
+.morning p:last-child{min-height:3.2em}
+.plants{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plants button{display:block;width:100%;padding:0 4px 12px;border:0;border-radius:var(--radius-glass);background:none;color:var(--on-deep);font:inherit;text-align:center;cursor:pointer}
+.plants button[disabled]{cursor:default}
+.plants svg{display:block;width:100%;height:auto;overflow:visible}
+.plants b{display:block;margin-top:8px}
+.plants small{display:block;color:var(--on-deep-soft);transition:color .6s}
+.plants .dry small{color:var(--glow)}
+.plants .water{transform:translateY(calc((1 - var(--water,1))*94px));transition:transform 1.2s cubic-bezier(.3,.8,.3,1)}
+.plants .leaf{transition:transform 1.6s cubic-bezier(.3,.8,.3,1)}
+.plants .dry .leaf{transform:rotate(var(--d,20deg)) scale(var(--sx,1),1)}
+.plants .green{fill:#6cbc33;transition:fill 1.6s}.plants .dry .green{fill:#aaa548}
+.plants .stalk{stroke:#4d9a2c;fill:none;stroke-linecap:round;transition:stroke 1.6s}.plants .dry .stalk{stroke:#8c8a3e}
+.plants .dry .glass{stroke:var(--glow);stroke-opacity:1}
+
+/* Work: three things in the water, each above its own text */
+.afloat.three{translate:none;left:0;right:0;width:auto;max-width:1240px;margin-inline:auto;aspect-ratio:auto;height:400px;bottom:-112px}
+.short.wide{min-height:640px}
+.short.wide .words{padding-bottom:286px}
+.thirds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.thirds article{display:flex;flex-direction:column;align-items:flex-start}
+.thirds h2{margin:0}
+.thirds .label{margin:4px 0 12px;color:var(--on-deep-soft)}
+.thirds .body{flex:1}
+.thirds .body+.label{margin:16px 0 8px}
+
+/* About: a small system where everything is connected */
+.whole{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px 72px;align-items:center}
+.whole .body{margin-top:20px;max-width:56ch}
+.web{position:relative;height:430px}
+.web svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.web line{stroke:#a9d0ea;stroke-opacity:.45;stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round}
+.web .orb{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:var(--d);height:var(--d);margin:calc(var(--d)/-2);padding:0;border:0;transition:scale .8s cubic-bezier(.3,.8,.3,1),box-shadow .7s,color .5s}
+.web .orb.on{scale:1.12}
+.web .spark{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(127,233,255,.9);opacity:0;pointer-events:none}
+.web-says{min-height:2.7em;margin-top:16px!important;color:var(--on-deep-soft);text-align:center;text-wrap:balance}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:32px}
+
+/* Contact: a note on paper, rolled at both ends */
+.letter{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px 88px;align-items:start}
+.letter .lead{margin-top:16px;color:var(--on-deep-soft)}
+.paper{position:relative;margin:52px 12px 36px;padding:44px clamp(20px,4vw,44px) 40px;background:linear-gradient(90deg,#efe2c4,#fffbf0 9%,#fffdf6 50%,#fffbf0 91%,#eadcbb);color:var(--ink);box-shadow:0 24px 48px rgba(1,8,30,.45)}
+.paper::before,.paper::after{content:"";position:absolute;left:-12px;right:-12px;height:30px;border-radius:15px;background:linear-gradient(#fffdf6,#f6ead0 45%,#cbb88f 92%,#b8a479);box-shadow:0 8px 14px rgba(1,8,30,.28)}
+.paper::before{top:-16px}.paper::after{bottom:-16px}
+.paper label{display:block;color:var(--ink-soft)}
+.paper input,.paper textarea{display:block;width:100%;margin:0 0 24px;padding:3px 0 0;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 35px,rgba(5,42,74,.32) 35px 36px) local;color:var(--ink);font:400 17px/36px var(--font-sans)}
+.paper input{height:39px}
+.paper textarea{height:219px;resize:vertical}
+.paper .aq-btn{color:#fff}
+.aq-deep .paper :focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.says{min-height:1.6em;color:var(--on-deep)}
+.letter .aq-settings a{color:var(--glow)}
+
+/* The "not found" page */
+.lost{min-height:230px}
+.lost .wave{height:110px}
+.afloat.drift{position:relative;right:auto;bottom:auto;translate:none;width:300px;margin:0 auto -8px}
+.adrift{padding-top:0}
+
+@media(max-width:1000px){.story{column-gap:48px}.try{gap:40px}}
+@media(max-width:900px){.try,.story,.whole,.letter{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}.ways p{max-width:60ch}}
+@media(max-width:760px){
+.short{min-height:0;padding-top:130px}
+.words{padding-block:32px 0}
+.afloat,.afloat[data-shapes]{position:relative;right:auto;bottom:auto;translate:none;width:min(88%,350px);margin:-14px auto -66px}
+.afloat[data-shapes=fish]{margin-bottom:-92px}.afloat[data-shapes=boat]{margin-bottom:-80px}
+.dive{padding-block:48px 80px}
+.bins{gap:10px}.bin{height:190px;padding:6px;gap:3px;border-radius:10px}
+.bin u{bottom:calc(6px + (100% - 12px)*var(--low))}
+.bins output{font-size:26px}
+.tide{--fish:46%}.goals li{min-height:150px;padding-left:calc(var(--fish) + 16px)}
+.goals .object{font-size:24px}
+.plants{gap:4px}
+.short.wide{min-height:0}.short.wide .words{padding-bottom:0}
+.afloat.three{width:auto;max-width:none;height:172px;margin:14px 8px -36px}
+.thirds{grid-template-columns:minmax(0,1fr);gap:44px}
+.web{height:400px}
+.paper{margin-inline:10px}
+.lost{padding-top:130px;min-height:236px}.afloat.drift{width:250px;margin:0 auto}
+}

@@ -30,17 +30,21 @@
   all('.display').forEach(el => split(el, words, false));
   all('.title').forEach(el => split(el, words, true));
 
-  // Other parts float up, one after another.
-  const float = (list, from = 0) => list.forEach((el, i) => { el.classList.add('float'); el.style.setProperty('--n', from + i); });
-  float(all('.aq-dock'));
-  float(all('.hero .lead'), 7);
-  float(all('.hero .aq-btn').map(b => b.parentElement).slice(0, 1), 10);
+  // Other parts float up, one after another. In a page, data-rise="2" does the same for any part.
+  const float = (list, from = 0) => list.filter(Boolean).forEach((el, i) => { el.classList.add('float'); el.style.setProperty('--n', from + i); });
+  const wrap = el => { const s = document.createElement('div'); el.replaceWith(s); s.append(el); return s; };
+  float(all('.lead1 .lead'), 7);
+  float(all('.lead1 .aq-btn').map(b => b.parentElement).slice(0, 1), 10);
   float([document.getElementById('tank')], 3);
   float([document.getElementById('shelf')], 2);
   float(all('.under .lead'), 3);
   all('.aq-settings').forEach(list => float(all(':scope > div', list), 2));
-  float(all('#contact .aq-btn').map(b => { const s = document.createElement('div'); b.replaceWith(s); s.append(b); return s; }), 5);
+  float(all('#contact .aq-btn').map(wrap), 5);
   all('.rise li').forEach((li, i) => { li.style.setProperty('--n', i); li.lastElementChild.classList.add('seen-text'); });
+  all('[data-rise]').forEach(el => float([el], +el.dataset.rise));
+  // The menu is there from the start on every page, and only plays when you scroll back up to it.
+  float(all('.aq-dock'));
+  all('.aq-dock').forEach(el => el.classList.add('seen'));
 
   // A few small bubbles rising through the deep water.
   const under = document.querySelector('.under'), fizz = document.createElement('div');
